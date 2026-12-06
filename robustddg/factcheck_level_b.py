@@ -7,7 +7,7 @@ Three sources, kept apart on purpose:
   here with plain pandas, independently of `profiler.py`;
 * **portal** - the full dataset on NYC Open Data (row count, column ranges),
   fetched once and saved as a dated snapshot;
-* **prompt** - the UFD prompt recovered from the LLM cache (`replay.py`).
+* **prompt** - the UFD prompt recovered from the LLM cache (`factcheck_replay.py`).
 
 A claim can then be "in the prompt" or not (did the LLM invent it?) and
 "consistent with sample / portal" or not (is it right, and right for what?).
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .factcheck import _years, column_terms, mentions, sentences
+from .factcheck_level_a import _years, column_terms, mentions, sentences
 
 DOMAIN = "data.cityofnewyork.us"
 HEADERS = {"User-Agent": "factcheck-research/0.1"}

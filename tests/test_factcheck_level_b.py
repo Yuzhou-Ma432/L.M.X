@@ -1,13 +1,13 @@
-"""Offline tests for robustddg.replay and robustddg.levelb (no network, no API)."""
+"""Offline tests for robustddg.factcheck_replay and robustddg.factcheck_level_b (no network, no API)."""
 import hashlib
 import json
 
 import pandas as pd
 import pytest
 
-from robustddg.levelb import (classify_row_claim, column_line, recompute_reference, row_claims,
+from robustddg.factcheck_level_b import (classify_row_claim, column_line, recompute_reference, row_claims,
                               sample_facts, year_claims, year_range)
-from robustddg.replay import CacheMiss, CacheOnlyLLM
+from robustddg.factcheck_replay import CacheMiss, CacheOnlyLLM
 
 
 def test_cache_only_llm_uses_openai_client_key(tmp_path):

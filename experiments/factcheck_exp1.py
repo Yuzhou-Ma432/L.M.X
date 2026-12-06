@@ -5,7 +5,7 @@ Reads the committed exp1 records (no LLM calls, nothing re-generated):
     python -m experiments.factcheck_exp1                       # run + annotation sheet
     python -m experiments.factcheck_exp1 --score annotated.xlsx [--score2 other.xlsx]
 
-Outputs (``--out``, default results/factcheck_exp1/):
+Outputs (``--out``, default results/output_factcheck/level_a/):
     verdicts.jsonl          one row per record x condition, claims included
     summary.md              regex vs fact-check, information loss, review queue
     annotation.xlsx         blind sheet for manual labelling (no automatic labels)
@@ -25,7 +25,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from robustddg.factcheck import OUTCOMES, check_text
+from robustddg.factcheck_level_a import OUTCOMES, check_text
 
 from .common import md_table, mean
 
@@ -394,7 +394,7 @@ def score(out: Path, path: Path, path2: Path | None, records: list[dict]) -> str
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--records", default="results/exp1_deepseek-chat/records.jsonl")
-    p.add_argument("--out", default="results/factcheck_exp1")
+    p.add_argument("--out", default="results/output_factcheck/level_a")
     p.add_argument("--n-control", type=int, default=15)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--score", default=None, help="annotated annotation.xlsx to evaluate")

@@ -1,5 +1,5 @@
-"""Unit tests for robustddg.factcheck, built from sentences in the real exp1 outputs."""
-from robustddg.factcheck import check_text, column_terms
+"""Unit tests for robustddg.factcheck_level_a, built from sentences in the real exp1 outputs."""
+from robustddg.factcheck_level_a import check_text, column_terms
 
 
 def rec(op, column, true, fake, detail=""):

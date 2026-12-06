@@ -2,15 +2,15 @@
 
     python -m experiments.factcheck_levelb --data D:/BigData/experiment_data
     python -m experiments.factcheck_levelb --data ... --offline          # reuse portal snapshot
-    python -m experiments.factcheck_levelb --score results/factcheck_levelB/annotation_v2.xlsx
+    python -m experiments.factcheck_levelb --score results/output_factcheck/level_b/annotation_v2.xlsx
 
 Needs the exp1 corpus (<data>/corpus) and LLM cache (<data>/llm). The cache is
 only read (`replay.CacheOnlyLLM`); a miss is reported, never sent to an API.
 The portal (NYC Open Data, public) is queried once for full-dataset row counts
 and column ranges and saved as portal_snapshot.json.
 
-Level-A results (results/factcheck_exp1/) are read, never overwritten.
-Writes to results/factcheck_levelB/.
+Level-A results (results/output_factcheck/level_a/) are read, never overwritten.
+Writes to results/output_factcheck/level_b/.
 """
 from __future__ import annotations
 
@@ -25,11 +25,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from robustddg.factcheck import check_text
+from robustddg.factcheck_level_a import check_text
 from robustddg.inject_errors import present
-from robustddg.levelb import (classify_row_claim, column_line, load_or_fetch_portal, recompute_reference,
+from robustddg.factcheck_level_b import (classify_row_claim, column_line, load_or_fetch_portal, recompute_reference,
                               row_claims, sample_facts, year_claims)
-from robustddg.replay import CacheMiss, CacheOnlyLLM, load_corpus, replay_dataset
+from robustddg.factcheck_replay import CacheMiss, CacheOnlyLLM, load_corpus, replay_dataset
 
 from .common import md_table
 from .factcheck_exp1 import kappa, load_records, write_jsonl
@@ -643,8 +643,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--data", default="D:/BigData/experiment_data", help="folder with corpus/ and llm/")
     p.add_argument("--records", default="results/exp1_deepseek-chat/records.jsonl")
-    p.add_argument("--v1", default="results/factcheck_exp1/verdicts.jsonl")
-    p.add_argument("--out", default="results/factcheck_levelB")
+    p.add_argument("--v1", default="results/output_factcheck/level_a/verdicts.jsonl")
+    p.add_argument("--out", default="results/output_factcheck/level_b")
     p.add_argument("--offline", action="store_true", help="use the saved portal snapshot only")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--n-control", type=int, default=12)

@@ -10,8 +10,8 @@ It then compares two automatic methods (exp1's regex probe and the column-bound 
 with a manual annotation.
 
 All numbers come from files in this repository:
-- `results/factcheck_exp1/{summary,manual_eval}.md`
-- `results/factcheck_levelB/{summary,compare_v1_v2,manual_eval_v2}.md`
+- `results/output_factcheck/level_a/{summary,manual_eval}.md`
+- `results/output_factcheck/level_b/{summary,compare_v1_v2,manual_eval_v2}.md`
 
 No LLM was called. Everything was computed offline from the exp1 records, the local corpus and the local LLM
 cache.
@@ -353,7 +353,7 @@ answer in these cases.
 - **Evaluation design.**
   - Two annotation sheets and labelling guides.
   - Scoring against both automatic methods: precision, recall, F1, accuracy, Cohen's κ and agreement.
-  - 30 offline unit tests.
+  - 19 offline unit tests (the full repository suite of 30 tests passes).
 - **Annotation and analysis.**
   - Manual annotation of all 151 items, with a second review.
   - Analysis of every disagreement between the automatic checks and the final labels.
@@ -364,7 +364,7 @@ The commands below need pandas 2.2.x and openpyxl. Level B regeneration needs th
 which are not in the repository.
 
 ```
-python -m experiments.factcheck_exp1 --score results/factcheck_exp1/annotation.xlsx
-python -m experiments.factcheck_levelb --score results/factcheck_levelB/annotation_v2.xlsx
+python -m experiments.factcheck_exp1 --score results/output_factcheck/level_a/annotation.xlsx
+python -m experiments.factcheck_levelb --score results/output_factcheck/level_b/annotation_v2.xlsx
 python -m pytest -q tests
 ```

@@ -59,8 +59,8 @@ Rules:
 ## When you are done
 1. Save the file (do not change item_id, the header or the row order). The label is required; confidence
    (high / medium / low) and notes are optional.
-2. Run: `python -m experiments.factcheck_levelb --score results/factcheck_levelB/annotation_v2.xlsx`
-   (writes `results/factcheck_levelB/manual_eval_v2.md`).
+2. Run: `python -m experiments.factcheck_levelb --score results/output_factcheck/level_b/annotation_v2.xlsx`
+   (writes `results/output_factcheck/level_b/manual_eval_v2.md`).
 3. With a second annotator, add `--score2 <other.xlsx>` to compute Cohen's kappa.
 4. Items are not a random sample (sheet B = all clean sentences plus a random sample of corrupted ones;
    sheet C = every year the program cannot settle plus a small random control). Scores describe these items

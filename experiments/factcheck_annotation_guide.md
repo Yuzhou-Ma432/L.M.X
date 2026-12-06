@@ -53,8 +53,8 @@ what the description says about **this statistic of this column**.
 
 ## When you are done
 1. Save the file (do not change the item_id column, the header or the row order).
-2. Run: `python -m experiments.factcheck_exp1 --score results/factcheck_exp1/annotation.xlsx`
-   (writes `results/factcheck_exp1/manual_eval.md`).
+2. Run: `python -m experiments.factcheck_exp1 --score results/output_factcheck/level_a/annotation.xlsx`
+   (writes `results/output_factcheck/level_a/manual_eval.md`).
 3. If a second annotator labelled a copy of the same sheet, add `--score2 <other.xlsx>` to compute Cohen's kappa.
 4. Items were selected on purpose (disagreements, review cases, positives, information loss) plus a small
    random control, so the scores describe these items only, not all 261 texts.

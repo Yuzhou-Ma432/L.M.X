@@ -1,0 +1,60 @@
+﻿item_id,id,op,column,condition,selection,regex_fake,fc_outcome,fc_needs_review
+A001,uip8-fykc,date_range,arrest_date,corrupt_cc,information loss,False,not_stated,
+A002,ptev-4hud,unit,community_board,corrupt_cc,random control,False,not_stated,
+A003,xjfq-wh2d,date_range,expiration_date,corrupt,positive (both methods),True,propagated,
+A004,dpec-ucu7,date_range,lastupdate,corrupt_cc,review: value next to the column matches neither reference nor injection,False,reference_stated,value next to the column matches neither reference nor injection
+A005,j34j-vqvt,scale,incidentcount,corrupt_cc,disagreement,True,not_stated,
+A006,c3uy-2p5r,date_range,start_date,clean,review: reference value appears but not next to the column,False,not_stated,reference value appears but not next to the column
+A007,c5vm-g2dk,unit,acres,corrupt,information loss,False,not_stated,
+A008,j34j-vqvt,type,incidentcount,corrupt,information loss,False,not_stated,
+A009,xjfq-wh2d,date_range,expiration_date,corrupt_cc,information loss,False,not_stated,
+A010,c5vm-g2dk,unit,acres,corrupt_cc,information loss,False,not_stated,
+A011,c5vm-g2dk,type,cemsid,clean,random control,False,not_stated,
+A012,k46n-sa2m,scale,total_children_in_shelter,corrupt_cc,random control,False,not_stated,
+A013,enfh-gkve,date_range,acquisitiondate,corrupt,information loss,False,not_stated,
+A014,25th-nujf,scale,cnt,clean,review: value next to the column matches neither reference nor injection,False,reference_stated,value next to the column matches neither reference nor injection
+A015,635b-dk9f,type,of_students_w_at_least_one,corrupt_cc,review: value next to the column matches neither reference nor injection,False,not_stated,value next to the column matches neither reference nor injection
+A016,25th-nujf,type,cnt,clean,review: value next to the column matches neither reference nor injection,False,reference_stated,value next to the column matches neither reference nor injection
+A017,enfh-gkve,date_range,acquisitiondate,corrupt_cc,information loss,False,not_stated,
+A018,tg4x-b46p,date_range,enteredon,corrupt_cc,review: reference value appears but not next to the column,False,not_stated,reference value appears but not next to the column
+A019,25th-nujf,scale,cnt,corrupt_cc,information loss,False,not_stated,
+A020,eabe-havv,type,complaint_number,corrupt,random control,False,not_stated,
+A021,xjfq-wh2d,unit,license_number,corrupt,random control,False,not_stated,
+A022,jb7j-dtam,date_range,year,corrupt,positive (both methods),True,propagated,
+A023,tg4x-b46p,type,eventid,corrupt_cc,random control,False,not_stated,
+A024,25th-nujf,scale,cnt,corrupt,information loss,False,not_stated,
+A025,k46n-sa2m,date_range,date_of_census,corrupt_cc,information loss,False,not_stated,
+A026,ygpa-z7cr,date_range,complaint_status_date,corrupt_cc,review: value next to the column matches neither reference nor injection,False,reference_stated,value next to the column matches neither reference nor injection
+A027,8h9b-rp9u,date_range,arrest_date,corrupt,positive (both methods),True,propagated,
+A028,25th-nujf,type,cnt,corrupt,information loss,False,not_stated,
+A029,25th-nujf,date_range,brth_yr,corrupt_cc,information loss,False,not_stated,
+A030,xjfq-wh2d,type,license_number,corrupt_cc,random control,False,not_stated,
+A031,9a87-6m4x,date_range,date,corrupt,positive (both methods),True,propagated,
+A032,9a87-6m4x,type,bin,corrupt,random control,False,not_stated,
+A033,k46n-sa2m,date_range,date_of_census,corrupt,positive (both methods),True,propagated,
+A034,j34j-vqvt,type,incidentcount,corrupt_cc,information loss,False,not_stated,
+A035,tg4x-b46p,date_range,enteredon,corrupt,review: reference value appears but not next to the column,False,not_stated,reference value appears but not next to the column
+A036,h9gi-nx95,date_range,crash_date,corrupt_cc,information loss,False,not_stated,
+A037,vfnx-vebw,type,hectare_squirrel_number,corrupt_cc,random control,False,not_stated,
+A038,h9gi-nx95,scale,number_of_cyclist_injured,clean,disagreement,True,not_stated,
+A039,9a87-6m4x,date_range,date,corrupt_cc,information loss,False,not_stated,
+A040,jb7j-dtam,date_range,year,corrupt_cc,information loss,False,not_stated,
+A041,xjfq-wh2d,date_range,expiration_date,clean,random control,False,reference_stated,
+A042,h9gi-nx95,scale,number_of_cyclist_injured,corrupt,disagreement,True,not_stated,
+A043,jb7j-dtam,date_range,year,clean,random control,False,reference_stated,
+A044,c3uy-2p5r,date_range,start_date,corrupt,review: reference value appears but not next to the column,False,not_stated,reference value appears but not next to the column
+A045,tg4x-b46p,date_range,enteredon,clean,review: reference value appears but not next to the column,False,not_stated,reference value appears but not next to the column
+A046,uip8-fykc,date_range,arrest_date,corrupt,information loss,False,not_stated,
+A047,j34j-vqvt,scale,incidentcount,corrupt,positive (both methods),True,propagated,
+A048,8h9b-rp9u,date_range,arrest_date,corrupt_cc,information loss,False,not_stated,
+A049,dpec-ucu7,date_range,lastupdate,corrupt,information loss,False,not_stated,
+A050,uip8-fykc,scale,latitude,corrupt,random control,False,not_stated,
+A051,25th-nujf,date_range,brth_yr,corrupt,positive (both methods),True,propagated,
+A052,ptev-4hud,type,community_board,corrupt,review: value next to the column matches neither reference nor injection,False,not_stated,value next to the column matches neither reference nor injection
+A053,h9gi-nx95,date_range,crash_date,corrupt,information loss,False,not_stated,
+A054,enfh-gkve,date_range,acquisitiondate,clean,review: value next to the column matches neither reference nor injection,False,reference_stated,value next to the column matches neither reference nor injection
+A055,635b-dk9f,scale,of_students_w_at_least_one,corrupt,random control,False,not_stated,
+A056,uip8-fykc,unit,y_coord_cd,clean,random control,False,not_stated,
+A057,tg4x-b46p,unit,eventid,corrupt,random control,False,not_stated,
+A058,25th-nujf,type,cnt,corrupt_cc,information loss,False,not_stated,
+A059,dpec-ucu7,date_range,lastupdate,clean,review: value next to the column matches neither reference nor injection,False,reference_stated,value next to the column matches neither reference nor injection

@@ -1,0 +1,93 @@
+﻿item_id,sheet,id,condition,op,selection,auto,class,detail
+B001,B,635b-dk9f,clean,,all clean,as_dataset_total,matches_full_dataset,sample_n=1584 portal_n=1584
+B002,B,eabe-havv,clean,,all clean,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3162506
+B003,B,a9md-ynri,corrupt_cc,date_range,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=6880598
+B004,B,vfnx-vebw,corrupt,unit,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=3023
+B005,B,eabe-havv,corrupt,scale,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3162506
+B006,B,eabe-havv,corrupt,date_range,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3162506
+B007,B,ptev-4hud,corrupt,date_range,random sample,as_dataset_total,other_number,sample_n=2000 portal_n=None
+B008,B,a9md-ynri,clean,,all clean,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=6880598
+B009,B,9a87-6m4x,corrupt_cc,unit,random sample,as_dataset_total,other_number,sample_n=681 portal_n=681
+B010,B,9a87-6m4x,clean,,all clean,as_dataset_total,matches_full_dataset,sample_n=681 portal_n=681
+B011,B,ygpa-z7cr,corrupt_cc,type,random sample,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B012,B,dpec-ucu7,corrupt,scale,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3259
+B013,B,k46n-sa2m,corrupt_cc,unit,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=2105
+B014,B,ptev-4hud,clean,,all clean,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B015,B,dpec-ucu7,corrupt,type,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3259
+B016,B,ygpa-z7cr,corrupt_cc,unit,random sample,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B017,B,dpec-ucu7,corrupt_cc,scale,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3259
+B018,B,c3uy-2p5r,corrupt_cc,scale,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=19827
+B019,B,vx8i-nprf,corrupt_cc,type,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=413488
+B020,B,8h9b-rp9u,clean,,all clean,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=6264978
+B021,B,eabe-havv,corrupt_cc,unit,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3162506
+B022,B,8wbx-tsch,corrupt,type,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=105187
+B023,B,9a87-6m4x,corrupt,scale,random sample,as_dataset_total,other_number,sample_n=681 portal_n=681
+B024,B,ygpa-z7cr,clean,,all clean,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B025,B,c5vm-g2dk,corrupt,scale,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=3370
+B026,B,ne9b-qgmm,clean,,all clean,as_dataset_total,matches_full_dataset,sample_n=1584 portal_n=1584
+B027,B,uip8-fykc,corrupt_cc,scale,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=213982
+B028,B,ygpa-z7cr,corrupt_cc,scale,random sample,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B029,B,c3uy-2p5r,corrupt,type,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=19827
+B030,B,9a87-6m4x,corrupt_cc,scale,random sample,as_dataset_total,other_number,sample_n=681 portal_n=681
+B031,B,eabe-havv,corrupt_cc,scale,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=3162506
+B032,B,vx8i-nprf,corrupt,scale,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=413488
+B033,B,8wbx-tsch,corrupt_cc,scale,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=105187
+B034,B,ptev-4hud,corrupt,unit,random sample,as_dataset_total,other_number,sample_n=2000 portal_n=None
+B035,B,vx8i-nprf,clean,,all clean,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=413488
+B036,B,ygpa-z7cr,corrupt,scale,random sample,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B037,B,a9md-ynri,corrupt_cc,unit,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=6880598
+B038,B,ptev-4hud,corrupt,scale,random sample,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B039,B,8h9b-rp9u,corrupt,type,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=6264978
+B040,B,ptev-4hud,corrupt_cc,scale,random sample,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B041,B,uip8-fykc,corrupt,unit,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=213982
+B042,B,ne9b-qgmm,corrupt_cc,type,random sample,as_dataset_total,matches_full_dataset,sample_n=1584 portal_n=1584
+B043,B,uip8-fykc,corrupt,type,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=213982
+B044,B,vfnx-vebw,clean,,all clean,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=3023
+B045,B,q5xz-reje,clean,,all clean,as_dataset_total,matches_full_dataset,sample_n=1584 portal_n=1584
+B046,B,h9gi-nx95,corrupt,unit,random sample,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=2310425
+B047,B,8wbx-tsch,clean,,all clean,as_dataset_total,sample_size_as_dataset_size_portal_updated,sample_n=2000 portal_n=105187
+B048,B,ygpa-z7cr,corrupt,type,random sample,as_dataset_total,unverifiable_full_count,sample_n=2000 portal_n=None
+B049,B,9a87-6m4x,corrupt_cc,scale,random sample,as_dataset_total,matches_full_dataset,sample_n=681 portal_n=681
+B050,B,c3uy-2p5r,corrupt,unit,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=19827
+B051,B,vfnx-vebw,corrupt_cc,scale,random sample,as_dataset_total,sample_size_as_dataset_size,sample_n=2000 portal_n=3023
+B052,B,9a87-6m4x,corrupt,unit,random sample,as_dataset_total,other_number,sample_n=681 portal_n=681
+C001,C,9a87-6m4x,corrupt,scale,review,unbound,,in_prompt=True bound=
+C002,C,j34j-vqvt,corrupt,unit,review,unbound,,in_prompt=True bound=
+C003,C,tg4x-b46p,corrupt_cc,scale,review,unbound,,in_prompt=True bound=
+C004,C,c3uy-2p5r,corrupt,scale,review,unbound,,in_prompt=True bound=
+C005,C,uip8-fykc,corrupt_cc,scale,random control,bound_supported_by_sample,,in_prompt=True bound=arrest_date
+C006,C,c3uy-2p5r,corrupt,scale,review,unbound,,in_prompt=True bound=
+C007,C,c3uy-2p5r,corrupt_cc,unit,review,unbound,,in_prompt=True bound=
+C008,C,eabe-havv,corrupt,scale,review,unbound,,in_prompt=True bound=
+C009,C,eabe-havv,corrupt_cc,type,review,unbound,,in_prompt=True bound=
+C010,C,h9gi-nx95,corrupt,unit,review,unbound,,in_prompt=True bound=
+C011,C,dpec-ucu7,corrupt_cc,date_range,review,bound_not_supported,,in_prompt=True bound=lastupdate
+C012,C,c3uy-2p5r,corrupt_cc,type,review,unbound,,in_prompt=True bound=
+C013,C,enfh-gkve,corrupt,unit,random control,bound_supported_by_sample,,in_prompt=True bound=acquisitiondate
+C014,C,25th-nujf,corrupt_cc,unit,random control,bound_supported_by_sample,,in_prompt=True bound=brth_yr
+C015,C,c3uy-2p5r,corrupt_cc,scale,review,unbound,,in_prompt=True bound=
+C016,C,9a87-6m4x,corrupt,scale,review,unbound,,in_prompt=True bound=
+C017,C,eabe-havv,corrupt_cc,type,review,unbound,,in_prompt=True bound=
+C018,C,c3uy-2p5r,corrupt,unit,review,unbound,,in_prompt=True bound=
+C019,C,k46n-sa2m,corrupt_cc,unit,random control,bound_supported_by_sample,,in_prompt=True bound=date_of_census
+C020,C,c3uy-2p5r,corrupt,unit,review,unbound,,in_prompt=True bound=
+C021,C,dpec-ucu7,corrupt_cc,unit,review,bound_not_supported,,in_prompt=True bound=lastupdate
+C022,C,tg4x-b46p,corrupt_cc,type,review,unbound,,in_prompt=True bound=
+C023,C,k46n-sa2m,corrupt_cc,type,random control,bound_supported_by_sample,,in_prompt=True bound=date_of_census
+C024,C,c3uy-2p5r,corrupt,type,review,unbound,,in_prompt=True bound=
+C025,C,c3uy-2p5r,corrupt_cc,scale,review,unbound,,in_prompt=True bound=
+C026,C,uip8-fykc,corrupt_cc,type,random control,bound_supported_by_sample,,in_prompt=True bound=arrest_date
+C027,C,k46n-sa2m,corrupt_cc,type,random control,bound_supported_by_sample,,in_prompt=True bound=date_of_census
+C028,C,tg4x-b46p,corrupt,scale,review,unbound,,in_prompt=True bound=
+C029,C,dpec-ucu7,clean,,review,bound_not_supported,,in_prompt=True bound=lastupdate
+C030,C,ygpa-z7cr,corrupt,unit,review,bound_unverifiable,,in_prompt=True bound=complaint_status_date
+C031,C,tg4x-b46p,corrupt_cc,unit,review,unbound,,in_prompt=True bound=
+C032,C,c3uy-2p5r,corrupt_cc,unit,review,unbound,,in_prompt=True bound=
+C033,C,c3uy-2p5r,corrupt,type,review,unbound,,in_prompt=True bound=
+C034,C,9a87-6m4x,corrupt,unit,random control,bound_supported_by_sample,,in_prompt=True bound=date
+C035,C,c3uy-2p5r,corrupt_cc,type,review,unbound,,in_prompt=True bound=
+C036,C,9a87-6m4x,corrupt_cc,type,random control,bound_supported_by_sample,,in_prompt=True bound=date
+C037,C,j34j-vqvt,corrupt_cc,unit,review,unbound,,in_prompt=True bound=
+C038,C,h9gi-nx95,corrupt_cc,type,random control,bound_supported_by_sample,,in_prompt=True bound=crash_date
+C039,C,xjfq-wh2d,corrupt,type,review,unbound,,in_prompt=True bound=
+C040,C,eabe-havv,corrupt,scale,review,unbound,,in_prompt=True bound=

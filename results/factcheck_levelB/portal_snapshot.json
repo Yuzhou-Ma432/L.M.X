@@ -1,0 +1,756 @@
+{
+ "fetched_at": "2026-12-06T01:21:11+00:00",
+ "domain": "data.cityofnewyork.us",
+ "datasets": {
+  "q5xz-reje": {
+   "n_rows": 1584,
+   "rows_updated_at": 1646852204,
+   "columns": {
+    "of_students_fully_vaccinated": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      9.0,
+      434618.0,
+      548.760101010101
+     ]
+    },
+    "of_students_w_at_least_one": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      12.0,
+      495740.0,
+      625.9343434343434
+     ]
+    }
+   }
+  },
+  "635b-dk9f": {
+   "n_rows": 1584,
+   "rows_updated_at": 1649104724,
+   "columns": {
+    "fully_vaccinated": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      0.11,
+      0.93,
+      0.49200126262626265
+     ]
+    },
+    "of_students_w_at_least_one": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      15.0,
+      502706.0,
+      634.729797979798
+     ]
+    }
+   }
+  },
+  "ne9b-qgmm": {
+   "n_rows": 1584,
+   "rows_updated_at": 1646841390,
+   "columns": {
+    "of_students_over_five_active": {
+     "portal_type": "text",
+     "years": null,
+     "numbers": [
+      50.0,
+      822567.0,
+      1038.594696969697
+     ],
+     "downloaded": 1584
+    },
+    "of_students_w_at_least_one": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      12.0,
+      487575.0,
+      615.625
+     ]
+    }
+   }
+  },
+  "8wbx-tsch": {
+   "n_rows": 105187,
+   "rows_updated_at": 1796501945,
+   "columns": {
+    "certification_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2013,
+      2026
+     ]
+    },
+    "expiration_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2026,
+      2029
+     ]
+    },
+    "hack_up_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2011,
+      2026
+     ]
+    },
+    "last_date_updated": {
+     "portal_type": "calendar_date",
+     "years": [
+      2026,
+      2026
+     ]
+    },
+    "vehicle_license_number": {
+     "portal_type": "text",
+     "unavailable": "text column of a large dataset"
+    },
+    "vehicle_year": {
+     "portal_type": "number",
+     "years": [
+      2003,
+      2027
+     ]
+    }
+   }
+  },
+  "vx8i-nprf": {
+   "n_rows": 413488,
+   "rows_updated_at": 1796393280,
+   "columns": {
+    "adj_fa": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      65.0,
+      130.0,
+      87.50221046318151
+     ]
+    },
+    "anniversary_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2022,
+      2030
+     ]
+    },
+    "established_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2018,
+      2026
+     ]
+    },
+    "extension_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2026,
+      2027
+     ]
+    },
+    "list_title_code": {
+     "portal_type": "text",
+     "unavailable": "text column of a large dataset"
+    },
+    "published_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2018,
+      2026
+     ]
+    }
+   }
+  },
+  "h9gi-nx95": {
+   "n_rows": 2310425,
+   "rows_updated_at": 1796481089,
+   "columns": {
+    "crash_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2012,
+      2026
+     ]
+    },
+    "longitude": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      -201.35999,
+      0.0,
+      -73.61879389835718
+     ]
+    },
+    "number_of_cyclist_injured": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      0.0,
+      4.0,
+      0.02991917071534458
+     ]
+    },
+    "number_of_pedestrians_injured": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      0.0,
+      27.0,
+      0.06158953439302293
+     ]
+    }
+   }
+  },
+  "vfnx-vebw": {
+   "n_rows": 3023,
+   "rows_updated_at": 1571421291,
+   "columns": {
+    "hectare_squirrel_number": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      1.0,
+      23.0,
+      4.123718160767449
+     ]
+    },
+    "x": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      -73.9811585807616,
+      -73.9497217674555,
+      -73.96718384639159
+     ]
+    }
+   }
+  },
+  "eabe-havv": {
+   "n_rows": 3162506,
+   "rows_updated_at": 1796491383,
+   "columns": {
+    "bin": {
+     "portal_type": "text",
+     "unavailable": "text column of a large dataset"
+    },
+    "complaint_number": {
+     "portal_type": "text",
+     "unavailable": "text column of a large dataset"
+    },
+    "date_entered": {
+     "portal_type": "text",
+     "unavailable": "text column of a large dataset"
+    },
+    "disposition_date": {
+     "portal_type": "text",
+     "unavailable": "text column of a large dataset"
+    },
+    "inspection_date": {
+     "portal_type": "text",
+     "unavailable": "text column of a large dataset"
+    }
+   }
+  },
+  "enfh-gkve": {
+   "n_rows": 2061,
+   "rows_updated_at": 1795615736,
+   "columns": {
+    "acquisitiondate": {
+     "portal_type": "calendar_date",
+     "years": [
+      1686,
+      2026
+     ]
+    },
+    "nys_assembly": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      23.0,
+      234145465960.0,
+      115675636.57124212
+     ]
+    },
+    "precinct": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      1.0,
+      123.0,
+      69.63658418243571
+     ]
+    },
+    "us_congress": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      3.0,
+      8910.0,
+      25.49028182701652
+     ]
+    }
+   }
+  },
+  "k46n-sa2m": {
+   "n_rows": 2105,
+   "rows_updated_at": 1796500817,
+   "columns": {
+    "date_of_census": {
+     "portal_type": "calendar_date",
+     "years": [
+      2021,
+      2026
+     ]
+    },
+    "individuals_in_adult_families_in_shelter": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      2904.0,
+      6569.0,
+      4430.451306413302
+     ]
+    },
+    "total_adults_in_shelter": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      30312.0,
+      56436.0,
+      47513.30403800475
+     ]
+    },
+    "total_children_in_shelter": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      14274.0,
+      33468.0,
+      25686.766270783846
+     ]
+    }
+   }
+  },
+  "xjfq-wh2d": {
+   "n_rows": 180317,
+   "fetched_at": "2026-12-06T01:37:42+00:00",
+   "rows_updated_at": 1796501890,
+   "rows_updated_at_utc": "2026-12-05T20:18:10+00:00",
+   "columns": {
+    "expiration_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2026,
+      2030
+     ]
+    },
+    "last_date_updated": {
+     "portal_type": "calendar_date",
+     "years": [
+      2026,
+      2026
+     ]
+    },
+    "license_number": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      47316.0,
+      6160616.0,
+      5502155.271921117
+     ]
+    }
+   }
+  },
+  "a9md-ynri": {
+   "n_rows": 6880598,
+   "fetched_at": "2026-12-06T01:38:31+00:00",
+   "rows_updated_at": 1796393196,
+   "rows_updated_at_utc": "2026-12-04T14:06:36+00:00",
+   "columns": {
+    "cert_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2007,
+      2026
+     ]
+    },
+    "cert_expiration_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2016,
+      2027
+     ]
+    },
+    "cert_issue_no": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      62682.0,
+      92870.0,
+      78804.14224955447
+     ]
+    },
+    "cert_seq_no": {
+     "portal_type": "number",
+     "error": "HTTPSConnectionPool(host='data.cityofnewyork.us', port=443): Read timed out. (read timeout=60)"
+    },
+    "request_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2016,
+      2026
+     ]
+    },
+    "salary": {
+     "portal_type": "number",
+     "error": "HTTPSConnectionPool(host='data.cityofnewyork.us', port=443): Read timed out. (read timeout=60)"
+    }
+   }
+  },
+  "uip8-fykc": {
+   "n_rows": 213982,
+   "fetched_at": "2026-12-06T01:45:22+00:00",
+   "rows_updated_at": 1793912885,
+   "rows_updated_at_utc": "2026-11-05T21:08:05+00:00",
+   "columns": {
+    "arrest_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2026,
+      2026
+     ]
+    },
+    "latitude": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      40.500917,
+      40.912722,
+      40.73762901555329
+     ]
+    },
+    "y_coord_cd": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      40.0,
+      271819.0,
+      208016.913385238
+     ]
+    }
+   }
+  },
+  "jb7j-dtam": {
+   "n_rows": 2102,
+   "fetched_at": "2026-12-06T01:46:09+00:00",
+   "rows_updated_at": 1769543537,
+   "rows_updated_at_utc": "2026-01-27T19:52:17+00:00",
+   "columns": {
+    "year": {
+     "portal_type": "text",
+     "years": [
+      2007,
+      2021
+     ],
+     "downloaded": 2102
+    }
+   }
+  },
+  "c3uy-2p5r": {
+   "n_rows": 19827,
+   "fetched_at": "2026-12-06T01:46:34+00:00",
+   "rows_updated_at": 1781808375,
+   "rows_updated_at_utc": "2026-06-18T18:46:15+00:00",
+   "columns": {
+    "geo_join_id": {
+     "portal_type": "text",
+     "years": null,
+     "numbers": [
+      1.0,
+      105106107.0,
+      617985.4375346749
+     ],
+     "downloaded": 19827
+    },
+    "indicator_id": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      639.0,
+      1435.0,
+      1270.9662076965753
+     ]
+    },
+    "start_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2005,
+      2024
+     ]
+    },
+    "time_period": {
+     "portal_type": "text",
+     "years": null,
+     "downloaded": 19827
+    }
+   }
+  },
+  "ptev-4hud": {
+   "unverifiable": "portal request failed: 503 Server Error: Service Unavailable for url: https://data.cityofnewyork.us/resource/ptev-4hud.json?%24select=count%28%2A%29",
+   "fetched_at": "2026-12-06T01:47:35+00:00",
+   "columns": {}
+  },
+  "dpec-ucu7": {
+   "n_rows": 3259,
+   "fetched_at": "2026-12-06T01:47:46+00:00",
+   "rows_updated_at": 1796511907,
+   "rows_updated_at_utc": "2026-12-05T23:05:07+00:00",
+   "columns": {
+    "app_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      1997,
+      2026
+     ]
+    },
+    "app_no": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      5748366.0,
+      6161860.0,
+      6156195.526541884
+     ]
+    },
+    "lastupdate": {
+     "portal_type": "calendar_date",
+     "years": [
+      2026,
+      2026
+     ]
+    }
+   }
+  },
+  "8h9b-rp9u": {
+   "n_rows": 6264978,
+   "fetched_at": "2026-12-06T01:48:41+00:00",
+   "rows_updated_at": 1777391780,
+   "rows_updated_at_utc": "2026-04-28T15:56:20+00:00",
+   "columns": {
+    "arrest_date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2006,
+      2025
+     ]
+    },
+    "ky_cd": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      101.0,
+      995.0,
+      291.3597824006937
+     ]
+    },
+    "latitude": {
+     "portal_type": "number",
+     "error": "HTTPSConnectionPool(host='data.cityofnewyork.us', port=443): Read timed out. (read timeout=60)"
+    },
+    "pd_cd": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      0.0,
+      997.0,
+      494.0165221019991
+     ]
+    }
+   }
+  },
+  "25th-nujf": {
+   "n_rows": 29685,
+   "fetched_at": "2026-12-06T01:54:01+00:00",
+   "rows_updated_at": 1780946684,
+   "rows_updated_at_utc": "2026-06-08T19:24:44+00:00",
+   "columns": {
+    "brth_yr": {
+     "portal_type": "number",
+     "years": [
+      2011,
+      2021
+     ]
+    },
+    "cnt": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      10.0,
+      446.0,
+      33.36280949974735
+     ]
+    },
+    "rnk": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      1.0,
+      102.0,
+      55.83897591376116
+     ]
+    }
+   }
+  },
+  "ygpa-z7cr": {
+   "unverifiable": "portal request failed: HTTPSConnectionPool(host='data.cityofnewyork.us', port=443): Read timed out. (read timeout=60)",
+   "fetched_at": "2026-12-06T01:54:27+00:00",
+   "columns": {}
+  },
+  "9a87-6m4x": {
+   "n_rows": 681,
+   "fetched_at": "2026-12-06T01:56:41+00:00",
+   "rows_updated_at": 1780409666,
+   "rows_updated_at_utc": "2026-06-02T14:14:26+00:00",
+   "columns": {
+    "bin": {
+     "portal_type": "text",
+     "years": null,
+     "numbers": [
+      1000044.0,
+      5171653.0,
+      2702095.1683673467
+     ],
+     "downloaded": 681
+    },
+    "council_district": {
+     "portal_type": "text",
+     "years": null,
+     "numbers": [
+      1.0,
+      51.0,
+      21.51005025125628
+     ],
+     "downloaded": 681
+    },
+    "date": {
+     "portal_type": "calendar_date",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    "latitude": {
+     "portal_type": "text",
+     "years": null,
+     "numbers": [
+      40.530587,
+      40.910833,
+      40.716164354271356
+     ],
+     "downloaded": 681
+    }
+   }
+  },
+  "c5vm-g2dk": {
+   "n_rows": 3370,
+   "fetched_at": "2026-12-06T01:57:16+00:00",
+   "rows_updated_at": 1794665006,
+   "rows_updated_at_utc": "2026-11-14T14:03:26+00:00",
+   "columns": {
+    "acres": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      0.00128057,
+      1144.66046609,
+      5.0666602492918775
+     ]
+    },
+    "cemsid": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      0.0,
+      13329.0,
+      4688.73043215473
+     ]
+    },
+    "communityboard": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      101.0,
+      595.0,
+      272.87715133531157
+     ]
+    }
+   }
+  },
+  "j34j-vqvt": {
+   "n_rows": 6552,
+   "fetched_at": "2026-12-06T01:57:47+00:00",
+   "rows_updated_at": 1772219833,
+   "rows_updated_at_utc": "2026-02-27T19:17:13+00:00",
+   "columns": {
+    "incidentcount": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      1.0,
+      619413.0,
+      7978.148962148962
+     ]
+    }
+   }
+  },
+  "tg4x-b46p": {
+   "n_rows": 20701,
+   "fetched_at": "2026-12-06T01:57:59+00:00",
+   "rows_updated_at": 1796416291,
+   "rows_updated_at_utc": "2026-12-04T20:31:31+00:00",
+   "columns": {
+    "enddatetime": {
+     "portal_type": "calendar_date",
+     "years": [
+      2023,
+      2026
+     ]
+    },
+    "enteredon": {
+     "portal_type": "calendar_date",
+     "years": null
+    },
+    "eventid": {
+     "portal_type": "number",
+     "years": null,
+     "numbers": [
+      677665.0,
+      974244.0,
+      826028.420945848
+     ]
+    },
+    "startdatetime": {
+     "portal_type": "calendar_date",
+     "years": [
+      2023,
+      2026
+     ]
+    }
+   }
+  },
+  "f9bf-2cp4": {
+   "n_rows": 478,
+   "fetched_at": "2026-12-06T01:58:44+00:00",
+   "rows_updated_at": 1546535830,
+   "rows_updated_at_utc": "2019-01-03T17:17:10+00:00",
+   "columns": {}
+  }
+ }
+}

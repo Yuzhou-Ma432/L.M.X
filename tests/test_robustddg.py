@@ -11,6 +11,12 @@ from robustddg.profiler import profile_df
 from robustddg.search import BM25
 
 
+def _cols(df):
+    """Column-name -> full Series map, the same shape `pipeline.run` passes to the
+    cross-check so its range/magnitude rules see the whole column, not 5 samples."""
+    return {str(c): df[c] for c in df.columns}
+
+
 @pytest.fixture
 def df():
     rng = np.random.default_rng(0)
@@ -37,7 +43,7 @@ def test_profile_types(df):
 def test_clean_profile_has_no_flags(df):
     p = profile_df(df, "Collisions")
     sem = semantic_for(MockLLM(), df)
-    assert crosscheck(p, sem) == []
+    assert crosscheck(p, sem, _cols(df)) == []
 
 
 @pytest.mark.parametrize("op", OPS)
@@ -47,7 +53,7 @@ def test_every_injection_is_detected(df, op):
     out = inject(p, op, "seed")
     assert out is not None
     bad, rec = out
-    flagged = {(f.column, f.field) for f in crosscheck(bad, sem)}
+    flagged = {(f.column, f.field) for f in crosscheck(bad, sem, _cols(df))}
     assert (rec.column, rec.field) in flagged, (rec, flagged)
 
 

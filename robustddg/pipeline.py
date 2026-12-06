@@ -74,7 +74,8 @@ def run(df: pd.DataFrame, title: str, llm, *, crosscheck: bool = False,
                                     for c in prof["columns"]]}
     sem = semantic if semantic is not None else semantic_for(llm, view, untrusted)
 
-    flags = run_crosscheck(prof, sem) if crosscheck else []
+    column_map = {str(c): view[c] for c in view.columns}
+    flags = run_crosscheck(prof, sem, column_map) if crosscheck else []
     profile_text = render_profile(prof, withheld_map(flags))
     semantic_text = G.render_semantic(sem)
 

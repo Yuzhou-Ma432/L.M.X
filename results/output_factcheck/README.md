@@ -1,155 +1,99 @@
 # Output fact-checking module
 
-**Author:** Yuzhou Ma (ym3725)
-**Part of:** L.M.X — NYU Big Data project extending AutoDDG
+**Author:** Yuzhou Ma (ym3725) · part of L.M.X, an NYU Big Data project that extends AutoDDG.
+**Report for integration:** [`factcheck_report.md`](factcheck_report.md) (about 3 pages).
+**Full technical record:** [`factcheck_final_summary.md`](factcheck_final_summary.md).
 
-This module is the author's individual contribution: **output fact-checking and manual evaluation** of the
-dataset descriptions that DeepSeek generated in the team's exp1 (profiler error propagation, 25 NYC Open Data
-datasets, 87 error injections, 3 conditions each).
+This module checks the dataset descriptions that DeepSeek wrote in the team's exp1: 87 profiler-error
+injections, 3 conditions each, 261 descriptions. It never modifies the teammates' code or data.
 
-Other parts of the project were built by teammates and are only *used* here, never modified:
-- error injection, the profiler, the pipeline, cross-check, and the exp1 records;
-- prompt-injection robustness.
+## Two research directions
 
-## Research question
+1. **Column-aware fact-checking.**
+   - Detects whether an injected profile error reaches the description, counting a value only when it is stated
+     next to the injected column.
+   - Compared with exp1's regex probe.
+   - Measures the information lost under cross-check.
+   - Evaluated on 59 manually labelled items.
+2. **Row count verification.**
+   - Compares the row counts stated in descriptions with the 2,000-row sample and with the full NYC Open Data
+     dataset.
+   - Evaluated on 52 manually labelled items.
 
-When the profile given to the LLM contains an error, does the generated description repeat it? How well can
-that be detected automatically?
+**Supplementary.**
+- Year check: 40 labelled items.
+- Auxiliary validation: cache replay of the exact prompts, recomputation of the reference values from the
+  sample, and portal update times.
 
-The module checks every description against three sources, kept strictly apart:
-1. **Prompt.** The exact prompt the model saw, recovered by replaying exp1 from its LLM cache.
-2. **Sample.** The 2,000-row sample the profiler used, recomputed from the raw CSV.
-3. **Full dataset.** The NYC Open Data portal, recorded with its update time.
+All 151 manual labels are kept: one single human annotator, every label manually reviewed.
 
-The clean-profile value is treated as a *reference*, not as ground truth. A claim whose evidence is missing is
-*unverifiable*, never wrong.
-
-Two automatic methods are compared with a manual annotation:
-
-| method | what it checks |
-|---|---|
-| regex probe | exp1's original metric: the injected value appears anywhere in the description |
-| column-bound fact-check | this module: the injected value is stated next to the injected column |
-
-## Levels
-
-- **Level A.** Column-bound claims (years and numbers next to the injected column) are compared with the
-  clean-profile reference and the injected value. Each description is labelled:
-  - propagated / reference stated / hedged / not stated.
-- **Level B** adds four checks:
-  - cache-only replay of all 87 records, with no API calls;
-  - recomputation of references from the raw sample;
-  - a portal snapshot of the full datasets, with portal update times;
-  - checks of row-count claims and year claims, with each year bound to the column its sentence names.
-
-## File structure
+## Files
 
 ```
-robustddg/
-  factcheck_level_a.py     level A: sentence split, column binding, claim extraction, verdicts
-  factcheck_level_b.py     level B: sample recompute, portal snapshot, row-count and year checks
-  factcheck_replay.py      cache-only replay of exp1 (never calls an API)
-experiments/
-  factcheck_exp1.py        level A runner, annotation sheet, --score
-  factcheck_levelb.py      level B runner, annotation sheet v2, --score
-  factcheck_annotation_guide.md          level A labelling guide (source)
-  factcheck_levelb_annotation_guide.md   level B labelling guide (source)
-tests/
-  test_factcheck_level_a.py   10 tests
-  test_factcheck_level_b.py    9 tests
+robustddg/factcheck_level_a.py   column-aware fact-check (check_text)
+robustddg/factcheck_level_b.py   row-count, portal-snapshot and year functions
+robustddg/factcheck_replay.py    cache-only replay of exp1 (never calls an API)
+experiments/factcheck_exp1.py    level A runner + --score
+experiments/factcheck_levelb.py  level B runner + --score
+experiments/factcheck_*annotation_guide.md   labelling guides
+tests/test_factcheck_level_{a,b}.py          19 offline tests
 results/output_factcheck/
-  README.md                    this file
-  factcheck_final_summary.md   final report: method, results, disagreements, findings, limitations
-  level_a/
-    verdicts.jsonl             per-description verdicts (261 texts)
-    summary.md                 level A results
-    annotation.xlsx            final manual labels (59 items)
-    annotation_key.csv         hidden key: condition, selection reason, automatic verdicts
-    ANNOTATION_GUIDE.md        copy of the level A guide
-    manual_eval.md             scores: human labels vs regex and fact-check
-  level_b/
-    replay_check.json          replay statistics (87/87 identical, 622/622 cache hits)
-    portal_snapshot.json       full-dataset facts and update times from NYC Open Data
-    reference_check.jsonl      reference vs sample recompute vs full dataset
-    injected_with_prompts.jsonl  injected value vs the column's prompt line (line only, not full prompts)
-    row_claims.jsonl           row-count claims and their classes (174)
-    year_claims.jsonl          year claims, bound columns and categories (145)
-    summary.md                 level B results
-    compare_v1_v2.md           level A vs level B
-    annotation_v2.xlsx         final manual labels (52 row-count + 40 year items)
-    annotation_v2_key.csv      hidden key for annotation_v2
-    ANNOTATION_GUIDE_v2.md     copy of the level B guide
-    manual_eval_v2.md          scores for sheets B and C
+  factcheck_report.md, factcheck_final_summary.md, README.md
+  level_a/  annotation.xlsx (59 labels), annotation_key.csv, manual_eval.md, summary.md, verdicts.jsonl
+  level_b/  annotation_v2.xlsx (52 + 40 labels), annotation_v2_key.csv, manual_eval_v2.md, summary.md,
+            row_claims.jsonl, portal_snapshot.json, injected_with_prompts.jsonl
 ```
-
-`level_b/prompts.jsonl` (the full reconstructed prompts) is written by the level B runner but is never committed.
-It is excluded by the local `.gitignore`.
-
-The "Guide" sheet inside the two xlsx files still shows the scoring paths from before this folder was
-reorganised. The files were deliberately left byte-identical, so use the commands below instead.
-
-## Main results
-
-The full details are in `factcheck_final_summary.md`.
-
-**Automatic results, over all 87 records**
-- **Replay:** 87/87 records replay byte-identically.
-- **Propagation in the corrupt condition:** 7/87 (8.0%), all date-range or scale errors. The injected value was in
-  the prompt line in every case.
-- **Propagation with cross-check:** 0/87.
-- **Information loss under cross-check:** 14/15 records lose the correct reference.
-- **Reference vs data:**
-  - the reference agrees with the sample recompute in 64/64 records;
-  - it differs from the current full dataset in 13 records, plus 18 where the portal was possibly updated.
-- **Row counts:** the prompt says `Rows: 2000.` with no sample qualifier. The sample size is presented as the
-  dataset size 46 times on datasets not updated since the sample.
-- **Years:** all 145 year mentions appear in the prompt.
-
-**Manual annotation**
-- One human annotator labelled 151 items, and every label was manually reviewed.
-- The items were selected on purpose and are not a random sample, so the scores describe these items only.
-
-| scope | method | precision | recall | F1 | Cohen's κ |
-|---|---|---|---|---|---|
-| level A propagation (n = 58) | fact-check | 1.000 | 0.875 | 0.933 | 0.923 |
-| level A propagation (n = 58) | regex, exp1 definition | 0.778 | 0.875 | 0.824 | 0.793 |
-| level B row-count scope (n = 51) | detector | 0.843 | 1.000 | 0.915 | — |
-| level B years (n = 14 with a prediction) | year check | agreement 10/14 | | | |
-
-**Limitations**
-- There is a single annotator, so inter-annotator agreement could not be computed.
-- The labels were reviewed after a first scoring round.
-- Sampling was not random.
-- The sample time is estimated from the corpus file modification time.
-- 2 of 25 portal datasets were unreachable and are marked unverifiable.
-- Known detector gaps are listed in the final summary.
 
 ## Environment
 
-- Python 3.11 with **pandas 2.2.x** and openpyxl. The cache replays byte-identically only with pandas 2.2.x;
-  with pandas 2.0.3, 68/87 records match.
-- **pytest**, for the unit tests.
-- **requests**, only for the first portal fetch; `--offline` reuses `portal_snapshot.json`.
-- Level B regeneration needs the local exp1 corpus and LLM cache, which are not in this repository:
-  - `<data>/corpus/` holds the CSVs;
-  - `<data>/llm/` holds the cache;
-  - the default `<data>` is `D:/BigData/experiment_data`.
-- No paid API is called at any step.
+- Tested with Python 3.11.5, pandas 2.2.3, numpy 2.0.2 and openpyxl 3.1.5.
+- Cache replay is byte-identical only with pandas 2.2.x; with 2.0.3, 68/87 records match.
+- No paid API is called.
 
 ## Reproduce
 
-All commands run from the repository root.
-
 ```
-# unit tests (offline)
 python -m pytest -q tests/test_factcheck_level_a.py tests/test_factcheck_level_b.py
-
-# scores from the final manual labels
-python -m experiments.factcheck_exp1 --score results/output_factcheck/level_a/annotation.xlsx
+python -m experiments.factcheck_exp1  --score results/output_factcheck/level_a/annotation.xlsx
 python -m experiments.factcheck_levelb --score results/output_factcheck/level_b/annotation_v2.xlsx
-
-# regenerate the automatic results (WARNING: this also rewrites the annotation sheets and keys;
-# use a different --out to keep the labelled files)
-python -m experiments.factcheck_exp1 --out <new_dir>/level_a
-python -m experiments.factcheck_levelb --offline --data <data> --v1 <new_dir>/level_a/verdicts.jsonl --out <new_dir>/level_b
 ```
+
+**Regenerating the automatic outputs**
+
+> **Always use a new output directory.** A normal run rewrites `annotation*.xlsx` and its key in its `--out`
+> folder, which would overwrite the final manual labels.
+
+Level B needs the local exp1 corpus and LLM cache (`<data>/corpus`, `<data>/llm`, not in the repository). With
+`--offline` it reads the portal snapshot from its own `--out` folder, so copy the snapshot there first:
+
+```
+python -m experiments.factcheck_exp1 --out <new>/level_a
+mkdir -p <new>/level_b
+cp results/output_factcheck/level_b/portal_snapshot.json <new>/level_b/
+python -m experiments.factcheck_levelb --offline --data <data> --v1 <new>/level_a/verdicts.jsonl --out <new>/level_b
+```
+
+**Removed auxiliary outputs**
+
+The following files were removed to keep the module small:
+- `level_a/ANNOTATION_GUIDE.md` and `level_b/ANNOTATION_GUIDE_v2.md`: copies of the guides in `experiments/`;
+- `level_b/compare_v1_v2.md`;
+- `level_b/replay_check.json`;
+- `level_b/reference_check.jsonl`;
+- `level_b/year_claims.jsonl`.
+
+Their aggregated numbers remain in `level_b/summary.md`. The regeneration above writes all of them again.
+
+To restore the committed versions:
+
+```
+git restore --source=b0d8d4b -- results/output_factcheck/level_b/year_claims.jsonl   # one file
+git show b0d8d4b:results/output_factcheck/level_b/compare_v1_v2.md                     # view only
+```
+
+`level_b/summary.md` still refers to `compare_v1_v2.md`. It is left unchanged because it is program output.
+
+The "Guide" sheet inside the two xlsx files shows older scoring paths. The xlsx files are kept byte-identical, so
+use the commands above instead.
+
+`level_b/prompts.jsonl` (the full prompts) is written by Level B runs but is git-ignored and never committed.

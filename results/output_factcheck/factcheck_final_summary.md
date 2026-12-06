@@ -11,7 +11,7 @@ with a manual annotation.
 
 All numbers come from files in this repository:
 - `results/output_factcheck/level_a/{summary,manual_eval}.md`
-- `results/output_factcheck/level_b/{summary,compare_v1_v2,manual_eval_v2}.md`
+- `results/output_factcheck/level_b/{summary,manual_eval_v2}.md` (the auxiliary outputs `compare_v1_v2.md`, `replay_check.json`, `reference_check.jsonl` and `year_claims.jsonl` were removed later; restore them from commit `b0d8d4b`)
 
 No LLM was called. Everything was computed offline from the exp1 records, the local corpus and the local LLM
 cache.

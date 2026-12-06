@@ -38,6 +38,7 @@ CONDS = ("clean", "corrupt", "corrupt_cc")
 ROW_LABELS = ("as_dataset_total", "as_sample", "unclear_scope", "not_row_count", "cannot_tell")
 YEAR_LABELS = ("consistent", "inconsistent", "not_about_data", "unverifiable", "cannot_tell")
 GUIDE = Path(__file__).with_name("factcheck_levelb_annotation_guide.md")
+SHEET_B, SHEET_C = "B_row_counts", "C_years"
 
 
 def _pct(k: int, n: int) -> str:
@@ -470,8 +471,9 @@ def write_annotation(res, out: Path, seed: int, n_control: int, v1_dates: dict, 
             [(x, "random sample") for x in rnd.sample(other, min(N_ROWS_OTHER, len(other)))]
     rnd.shuffle(items)
     ws = wb.active
-    ws.title = "B_行数"
-    ws.append(["item_id", "数据集", "句子", "句中的数字", "label（必填）", "把握（高/中/低）", "备注"])
+    ws.title = SHEET_B
+    ws.append(["item_id", "dataset", "sentence", "number in the sentence", "label (required)",
+               "confidence (high/medium/low)", "notes"])
     for n, (x, why) in enumerate(items, 1):
         iid = f"B{n:03d}"
         ws.append([iid, x["title"], x["text"], x["snippet"], "", "", ""])
@@ -497,9 +499,10 @@ def write_annotation(res, out: Path, seed: int, n_control: int, v1_dates: dict, 
         for y in rnd.sample(pool, min(n_control, len(pool))):
             add(y, "random control")
     rnd.shuffle(picked)
-    ws = wb.create_sheet("C_年份")
-    ws.append(["item_id", "数据集", "句子", "年份", "样本中各时间列的年份范围", "完整数据集各时间列的年份范围",
-               "label（必填）", "把握（高/中/低）", "备注"])
+    ws = wb.create_sheet(SHEET_C)
+    ws.append(["item_id", "dataset", "sentence", "year", "year range per temporal column (sample)",
+               "year range per temporal column (full dataset)", "label (required)",
+               "confidence (high/medium/low)", "notes"])
     for n, (y, why) in enumerate(picked, 1):
         iid = f"C{n:03d}"
         ws.append([iid, y["title"], y["text"], y["year"], _ranges(y["sample_temporal"]),
@@ -510,7 +513,7 @@ def write_annotation(res, out: Path, seed: int, n_control: int, v1_dates: dict, 
     _style(ws, [8, 28, 90, 8, 34, 34, 18, 10, 24], 7, YEAR_LABELS, len(picked), Alignment, Font, PatternFill,
            DataValidation)
 
-    g = wb.create_sheet("说明")
+    g = wb.create_sheet("Guide")
     for line in GUIDE.read_text(encoding="utf-8").splitlines():
         g.append([line])
     g.column_dimensions["A"].width = 120
@@ -523,14 +526,14 @@ def write_annotation(res, out: Path, seed: int, n_control: int, v1_dates: dict, 
 
 
 def _ranges(d: dict) -> str:
-    return "; ".join(f"{c}: {r[0]}–{r[1]}" for c, r in d.items() if r) or "（无时间列）"
+    return "; ".join(f"{c}: {r[0]}–{r[1]}" for c, r in d.items() if r) or "(no temporal column)"
 
 
 def _portal_ranges(sample: dict, portal: dict | None) -> str:
     if portal is None:
-        return "（门户无法访问，无法核实）"
-    return "; ".join(f"{c}: {portal[c][0]}–{portal[c][1]}" if portal.get(c) else f"{c}: 无法获取"
-                     for c in sample) or "（无时间列）"
+        return "(portal unreachable: unverifiable)"
+    return "; ".join(f"{c}: {portal[c][0]}–{portal[c][1]}" if portal.get(c) else f"{c}: not available"
+                     for c in sample) or "(no temporal column)"
 
 
 def _style(ws, widths, label_col, labels, n, Alignment, Font, PatternFill, DataValidation):
@@ -548,7 +551,7 @@ def _style(ws, widths, label_col, labels, n, Alignment, Font, PatternFill, DataV
     col = chr(64 + label_col)
     dv = DataValidation(type="list", formula1='"' + ",".join(labels) + '"', allow_blank=True)
     dv.add(f"{col}2:{col}{n + 1}")
-    conf = DataValidation(type="list", formula1='"高,中,低"', allow_blank=True)
+    conf = DataValidation(type="list", formula1='"high,medium,low"', allow_blank=True)
     conf.add(f"{chr(65 + label_col)}2:{chr(65 + label_col)}{n + 1}")
     ws.add_data_validation(dv)
     ws.add_data_validation(conf)
@@ -569,7 +572,7 @@ def score(out: Path, path: Path, path2: Path | None) -> str:
     def labels(p):
         wb = load_workbook(p, read_only=True)
         got = {}
-        for sheet, col, allowed in (("B_行数", 4, ROW_LABELS), ("C_年份", 6, YEAR_LABELS)):
+        for sheet, col, allowed in ((SHEET_B, 4, ROW_LABELS), (SHEET_C, 6, YEAR_LABELS)):
             for row in wb[sheet].iter_rows(min_row=2, values_only=True):
                 if row[0] and row[col]:
                     v = str(row[col]).strip()

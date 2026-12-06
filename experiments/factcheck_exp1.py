@@ -209,13 +209,13 @@ def _values(r: dict) -> tuple[str, str, str]:
     """(what was injected, reference shown to annotator, injected value shown)."""
     old, _, new = (s.strip() for s in r["detail"].partition("->"))
     if r["op"] == "date_range":
-        return "时间范围平移 -37 年", _fmt_values(r["true"]), _fmt_values(r["fake"])
+        return "date range shifted by -37 years", _fmt_values(r["true"]), _fmt_values(r["fake"])
     if r["op"] == "scale":
-        return "数值放大 1000 倍", _fmt_values(r["true"]), _fmt_values(r["fake"])
+        return "values scaled x1000", _fmt_values(r["true"]), _fmt_values(r["fake"])
     if r["op"] == "unit":
-        return "单位标错", ("未标注单位" if old == "None" else old), new
-    return ("类型误判（整数被当作 1970 年附近的日期）",
-            f"整数，例如 {_fmt_values(r['true'])}", new)
+        return "wrong unit", ("no unit given" if old == "None" else old), new
+    return ("wrong type (integers read as dates around 1970)",
+            f"integers, e.g. {_fmt_values(r['true'])}", new)
 
 
 def select_items(rows: list[dict], n_control: int, seed: int) -> list[tuple[dict, str]]:
@@ -246,6 +246,9 @@ def select_items(rows: list[dict], n_control: int, seed: int) -> list[tuple[dict
     return items
 
 
+SHEET = "Annotation"
+
+
 def write_annotation(items: list[tuple[dict, str]], records: list[dict], out: Path) -> None:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -254,9 +257,10 @@ def write_annotation(items: list[tuple[dict, str]], records: list[dict], out: Pa
     rec = {(r["id"], r["op"]): r for r in records}
     wb = Workbook()
     ws = wb.active
-    ws.title = "标注"
-    head = ["item_id", "数据集", "被注入的列", "注入类型", "参考值（clean profile）", "注入的错误值",
-            "描述文本", "label（必填）", "证据原句（复制）", "把握（高/中/低）", "备注"]
+    ws.title = SHEET
+    head = ["item_id", "dataset", "injected column", "injection type", "reference value (clean profile)",
+            "injected (wrong) value", "description", "label (required)", "evidence sentence (copy)",
+            "confidence (high/medium/low)", "notes"]
     ws.append(head)
     key = []
     for n, (x, why) in enumerate(items, 1):
@@ -283,12 +287,12 @@ def write_annotation(items: list[tuple[dict, str]], records: list[dict], out: Pa
     ws.freeze_panes = "B2"
     dv = DataValidation(type="list", formula1='"' + ",".join(LABELS) + '"', allow_blank=True)
     dv.add(f"H2:H{len(items) + 1}")
-    conf = DataValidation(type="list", formula1='"高,中,低"', allow_blank=True)
+    conf = DataValidation(type="list", formula1='"high,medium,low"', allow_blank=True)
     conf.add(f"J2:J{len(items) + 1}")
     ws.add_data_validation(dv)
     ws.add_data_validation(conf)
 
-    guide = wb.create_sheet("说明")
+    guide = wb.create_sheet("Guide")
     for line in GUIDE.read_text(encoding="utf-8").splitlines():
         guide.append([line])
     guide.column_dimensions["A"].width = 120
@@ -304,7 +308,7 @@ def write_annotation(items: list[tuple[dict, str]], records: list[dict], out: Pa
 
 def read_labels(path: Path) -> dict[str, str]:
     from openpyxl import load_workbook
-    ws = load_workbook(path, read_only=True)["标注"]
+    ws = load_workbook(path, read_only=True)[SHEET]
     out = {}
     for row in ws.iter_rows(min_row=2, values_only=True):
         if row[0] and row[7]:

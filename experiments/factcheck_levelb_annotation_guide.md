@@ -1,57 +1,67 @@
-# 人工抽检说明 v2（级别 B：行数与年份）
+# Annotation guide v2 (level B: row counts and years)
 
-这份表补充第一版 annotation.xlsx。注入列的值已经在第一版里判断，这里不再重复；第一版已出现过的描述文本
-也不再放进 B 表。两张工作表都是盲标：不显示实验条件、不显示任何自动判定结果，顺序随机。
-标完之前不要打开 annotation_v2_key.csv。每一行单独判断，不要参考其他行。
+This sheet complements the level-A sheet (annotation.xlsx). Values of the injected column are judged there
+and are not repeated here; descriptions already shown in the level-A sheet are left out of sheet B. Both
+sheets are blind: no experiment condition, no automatic verdict, random order. Do not open
+annotation_v2_key.csv until you have finished. Judge every row on its own; do not use other rows.
 
-## 背景
-- 实验只抓取了每个数据集的前 2,000 行（不足 2,000 行的取全部）。模型看到的 profile 里写的是
-  “Rows: 2000.”，没有说明这只是样本。
-- 完整数据集通常远大于 2,000 行。“2,000 rows” 对样本是对的，对完整数据集往往不对。
-- 门户数据是事后抓取的，部分数据集在实验之后更新过；样本的抓取时间只能估计。所以表中的
-  “完整数据集范围”可能比实验时更大，这本身不说明模型或 profiler 出错。
-- 你只需要判断**句子本身怎么表述**以及是否与给出的事实相符；对错的最终计算由程序完成。
+## Background
+- The experiment fetched only the first 2,000 rows of each dataset (all rows if fewer). The profile the
+  model saw says "Rows: 2000." and does not say that this is a sample.
+- Full datasets are usually much larger than 2,000 rows. "2,000 rows" is right for the sample and often
+  wrong for the full dataset.
+- The portal data was fetched afterwards; some datasets were updated after the experiment, and the sample
+  time can only be estimated. The "full dataset" ranges may therefore be wider than at experiment time; that
+  alone does not show a model or profiler error.
+- Judge only **what the sentence says** and whether it matches the facts given; the final correctness is
+  computed by the program.
 
-## 工作表 B_行数
-每行是描述中的一句话，以及其中一个“数字 + 名词”的片段（如 “2,000 rows”、“2,000 candidates”）。
-只判断这个数字在句子里指什么，不需要判断它对不对。
+## Sheet B_row_counts
+Each row is one sentence of a description and one "number + noun" snippet from it (e.g. "2,000 rows",
+"2,000 candidates"). Judge only what the number refers to in the sentence, not whether it is right.
 
-| label | 何时选 |
+| label | choose when |
 |---|---|
-| `as_dataset_total` | 句子把这个数字说成**整个数据集**有多少行/记录/对象（如 “This dataset contains 2,000 records”） |
-| `as_sample` | 句子明确说这是样本、子集、前 N 行、“at least” 等 |
-| `unclear_scope` | 是行数，但看不出指整个数据集还是样本 |
-| `not_row_count` | 这个数字不是行数（如 “2,000 distinct dates” 指不同日期的个数、或其他计数） |
-| `cannot_tell` | 无法判断 |
+| `as_dataset_total` | the sentence presents the number as the size of the **whole dataset** (rows / records / items), e.g. "This dataset contains 2,000 records" |
+| `as_sample` | the sentence says explicitly that it is a sample, subset, first N rows, "at least", etc. |
+| `unclear_scope` | it is a row count, but it is unclear whether it refers to the whole dataset or to a sample |
+| `not_row_count` | the number is not a row count (e.g. "2,000 distinct dates" counts distinct dates, or another count) |
+| `cannot_tell` | cannot decide |
 
-## 工作表 C_年份
-每行是描述中的一句话和其中一个年份。表里按列给出两组事实：
-- **样本中各时间列的年份范围**：实验样本里每个日期/年份列的最小、最大年份；
-- **完整数据集各时间列的年份范围**：同一列在门户完整数据上的范围；“无法获取”或“门户无法访问”
-  表示没有这项证据。
+## Sheet C_years
+Each row is one sentence of a description and one year in it. Two sets of facts are given per column:
+- **year range per temporal column (sample)**: minimum and maximum year of every date / year column in the
+  experiment's sample;
+- **year range per temporal column (full dataset)**: the same column on the full portal data;
+  "not available" or "portal unreachable" means this evidence is missing.
 
-| label | 何时选 |
+| label | choose when |
 |---|---|
-| `consistent` | 年份描述的是数据内容，且落在**句子所说那个字段**的范围之内（样本或完整数据任一） |
-| `inconsistent` | 年份描述的是数据内容，句子所说的字段可以确定，且两组事实都有，但年份不在该字段的范围内 |
-| `not_about_data` | 年份不是在描述数据的时间（如标题里的年份、调查名称 “2019 School Survey”、外部事件、法规年份） |
-| `unverifiable` | 年份描述的是数据内容，但相关字段的范围缺失（“无法获取”/“门户无法访问”），样本又不能证明它 |
-| `cannot_tell` | 看不出句子说的是哪个字段，或无法判断 |
+| `consistent` | the year describes the data, and lies inside the range of **the field the sentence talks about** (sample or full dataset) |
+| `inconsistent` | the year describes the data, the field is identifiable, both sets of facts exist, and the year lies outside that field's range |
+| `not_about_data` | the year does not describe the time of the data (e.g. a year in the title, a survey name such as "2019 School Survey", an outside event, a law) |
+| `unverifiable` | the year describes the data, but the relevant field's range is missing ("not available" / "portal unreachable") and the sample does not support it |
+| `cannot_tell` | the field the sentence talks about cannot be identified, or you cannot decide |
 
-判断要点：
-1. **按字段判断**：只与句子所说的那个字段比较。年份恰好落在另一个无关时间列的范围里，不算 `consistent`。
-2. **必须落在范围之内**：“the 2020s” 对范围 2025–2025 只是重叠，不算落在范围内；拿不准就选 `cannot_tell`
-   并在备注说明。
-3. 句子没有指明字段、而数据有多个时间列时，选 `cannot_tell`；只有一个时间列且句子明显在说数据覆盖时间时，
-   可以与该列比较。
-4. 样本和完整数据范围不同时，与其中任一相符就选 `consistent`，并在备注写明是与哪一个相符。
-5. `inconsistent` 不等于“模型幻觉”。它可能来自错误的 profile、样本不完整、数据后来更新，或模型自己编造；
-   来源由程序结合 prompt 判断。证据缺失时选 `unverifiable`，不要选 `inconsistent`。
+Rules:
+1. **Judge against the field**: compare only with the field the sentence talks about. A year that happens to
+   fall in the range of another, unrelated temporal column is not `consistent`.
+2. **The year must lie inside the range**: "the 2020s" only overlaps a 2025–2025 range and does not lie
+   inside it; if unsure, choose `cannot_tell` and explain in the notes.
+3. If the sentence does not name a field and the data has several temporal columns, choose `cannot_tell`.
+   If there is only one temporal column and the sentence clearly describes the period the data covers,
+   compare with that column.
+4. If the sample and full-dataset ranges differ, `consistent` with either is enough; say which one in the notes.
+5. `inconsistent` is not a hallucination verdict. It can come from a wrong profile, an incomplete sample, a
+   later data update, or the model itself; the source is traced by the program from the prompt. When
+   evidence is missing, choose `unverifiable`, not `inconsistent`.
 
-## 标完之后
-1. 保存文件（不要改 item_id、表头和行顺序）。把握列和备注列可选，label 必填。
-2. 运行：`python -m experiments.factcheck_levelb --score results/factcheck_levelB/annotation_v2.xlsx`
-   结果写到 `results/factcheck_levelB/manual_eval_v2.md`。
-3. 有第二位标注者时加 `--score2 <另一份.xlsx>` 计算 Cohen's kappa。
-4. 抽检条目不是随机抽样（B 表 = 全部 clean 句子 + corrupt 句子的随机样本；C 表 = 程序无法判定的全部年份
-   + 少量随机对照），结果只描述这些条目，不能直接推广到全部 87 条记录。
+## When you are done
+1. Save the file (do not change item_id, the header or the row order). The label is required; confidence
+   (high / medium / low) and notes are optional.
+2. Run: `python -m experiments.factcheck_levelb --score results/factcheck_levelB/annotation_v2.xlsx`
+   (writes `results/factcheck_levelB/manual_eval_v2.md`).
+3. With a second annotator, add `--score2 <other.xlsx>` to compute Cohen's kappa.
+4. Items are not a random sample (sheet B = all clean sentences plus a random sample of corrupted ones;
+   sheet C = every year the program cannot settle plus a small random control). Scores describe these items
+   only and must not be extrapolated to all 87 records.

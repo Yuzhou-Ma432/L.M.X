@@ -356,7 +356,9 @@ def score(out: Path, path: Path, path2: Path | None, records: list[dict]) -> str
             fp = sum(pred(k) and not gold[k] for k in ks)
             fn = sum(not pred(k) and gold[k] for k in ks)
             tn = len(ks) - tp - fp - fn
-            t.append([subset, name, tp, fp, fn, tn, _ratio(tp, tp + fp), _ratio(tp, tp + fn), _ratio(tp + tn, len(ks))])
+            t.append([subset, name, tp, fp, fn, tn, _ratio(tp, tp + fp), _ratio(tp, tp + fn),
+                      _ratio(2 * tp, 2 * tp + fp + fn), _ratio(tp + tn, len(ks)),
+                      f"{kappa([pred(k) for k in ks], [gold[k] for k in ks]):.3f}"])
     strata = Counter(key[k]["selection"].split(":")[0] for k in done)
     lines += ["## Propagation detection vs human (injected/both = propagated)", "",
               "> Items were **purposively selected** (disagreements, review cases, positives, information "
@@ -364,12 +366,14 @@ def score(out: Path, path: Path, path2: Path | None, records: list[dict]) -> str
               "are not estimates for all 261 texts. Population rates stay the automatic ones over all 87 "
               "records; the annotation checks whether those automatic labels are right.", "",
               "Labelled items by selection reason: " + json.dumps(strata, ensure_ascii=False), "",
-              md_table(["items", "method", "TP", "FP", "FN", "TN", "precision", "recall", "accuracy"], t), ""]
+              md_table(["items", "method", "TP", "FP", "FN", "TN", "precision", "recall", "F1", "accuracy",
+                        "kappa vs human"], t), ""]
     to_outcome = {"injected": "propagated", "both": "propagated", "reference": "reference_stated",
                   "hedged": "hedged", "not_stated": "not_stated", "other_value": "not_stated"}
     agree = mean([to_outcome[human[k]] == key[k]["fc_outcome"] for k in done])
+    k_out = kappa([key[k]["fc_outcome"] for k in done], [to_outcome[human[k]] for k in done])
     lines += [f"Fact-check outcome agrees with human on {agree:.1%} of {len(done)} items "
-              "(other_value counted as not_stated).", ""]
+              f"(other_value counted as not_stated); Cohen's kappa {k_out:.3f}.", ""]
     rows = [[k, key[k]["condition"], key[k]["op"], key[k]["column"], human[k],
              key[k]["fc_outcome"], key[k]["regex_fake"]] for k in done
             if to_outcome[human[k]] != key[k]["fc_outcome"]]

@@ -631,7 +631,10 @@ def _prf(name, pred, gold, ks) -> str:
     fn = sum(not pred[k] and gold[k] for k in ks)
     p = f"{tp / (tp + fp):.3f}" if tp + fp else "n/a"
     r = f"{tp / (tp + fn):.3f}" if tp + fn else "n/a"
-    return f"{name}: TP {tp}, FP {fp}, FN {fn}, precision {p}, recall {r} (n={len(ks)}, cannot_tell excluded)"
+    f1 = f"{2 * tp / (2 * tp + fp + fn):.3f}" if tp + fp + fn else "n/a"
+    k = kappa([pred[x] for x in ks], [gold[x] for x in ks])
+    return (f"{name}: TP {tp}, FP {fp}, FN {fn}, precision {p}, recall {r}, F1 {f1}, "
+            f"Cohen's kappa vs human {k:.3f} (n={len(ks)}, cannot_tell excluded)")
 
 
 # ------------------------------------------------------------------------ main --

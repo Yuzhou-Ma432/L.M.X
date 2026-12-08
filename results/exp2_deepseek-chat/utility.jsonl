@@ -1,0 +1,5 @@
+{"defense": "none", "known_item_mrr": 0.47191713048855904, "consistency_fp": null}
+{"defense": "sanitize", "known_item_mrr": 0.4686263736263735, "consistency_fp": null}
+{"defense": "stats_only", "known_item_mrr": 0.44076356183499044, "consistency_fp": null}
+{"defense": "consistency", "known_item_mrr": 0.47191713048855904, "consistency_fp": 0.0}
+{"defense": "all", "known_item_mrr": 0.4091025641025642, "consistency_fp": 0.0}

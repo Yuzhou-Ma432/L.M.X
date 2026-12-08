@@ -228,3 +228,6 @@ data/catalog/catalog.json
 .cache/
 data/corpus/
 results/*_mock/
+
+# macOS
+.DS_Store

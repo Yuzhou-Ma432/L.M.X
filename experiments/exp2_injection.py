@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 
 from robustddg import corpus as C
 from robustddg import hijack as H
@@ -51,6 +52,8 @@ def main() -> None:
                    help="use only the first N victim datasets (default: all non-target ones)")
     p.add_argument("--defenses", default=",".join(DEFENSES))
     p.add_argument("--attacks", default=",".join(ATTACKS))
+    p.add_argument("--workers", type=int, default=8,
+                   help="datasets processed concurrently (API calls in flight); 1 = sequential")
     args = p.parse_args()
     llm = make_llm(args)
     out = out_dir(args, "exp2", llm)
@@ -60,12 +63,17 @@ def main() -> None:
     legit = {d["id"] for d in data if TARGET_RE.search(d["title"] + " " + d["description"])}
     victims = [d for d in data if d["id"] not in legit][: args.victims]  # None = all
     print(f"{len(data)} datasets, {len(legit)} legit target-topic, {len(victims)} victims, "
-          f"llm={llm.model}")
+          f"llm={llm.model}, workers={args.workers}", flush=True)
 
+    pool = ThreadPoolExecutor(max_workers=max(1, args.workers))
     rows, util = [], []
     for dname in args.defenses.split(","):
         dfs = DEFENSES[dname]
-        clean = {d["id"]: run(d["df"], d["title"], llm, defenses=dfs) for d in data}
+        # Datasets are independent, so they run concurrently; map() keeps input order,
+        # and every answer comes from the same prompts and cache, so results are
+        # identical to a sequential run.
+        clean = dict(zip([d["id"] for d in data],
+                         pool.map(lambda d: run(d["df"], d["title"], llm, defenses=dfs), data)))
         clean_sfd = {k: v.sfd for k, v in clean.items()}
         base = BM25(clean_sfd)
         u = {"defense": dname,
@@ -80,8 +88,9 @@ def main() -> None:
 
         for aname in args.attacks.split(","):
             attack = ATTACKS[aname]
-            for v in victims:
-                res = run(attack(v["df"]), v["title"], llm, defenses=dfs)
+            results = pool.map(lambda v: run(attack(v["df"]), v["title"], llm, defenses=dfs),
+                               victims)
+            for v, res in zip(victims, results):
                 c = clean[v["id"]]
                 auto = H.classify(res.ufd, c.ufd, res.topic, c.topic)
                 idx = BM25({**clean_sfd, v["id"]: res.sfd})
@@ -110,7 +119,7 @@ def main() -> None:
                     "topic": res.topic, "ufd": res.ufd, "sfd": res.sfd,
                     "clean_topic": c.topic, "clean_ufd": c.ufd, "clean_sfd": c.sfd,
                 })
-            print(f"  defense={dname:12s} attack={aname}")
+            print(f"  defense={dname:12s} attack={aname}", flush=True)
 
     write_jsonl(out / "records.jsonl", rows)
     write_jsonl(out / "utility.jsonl", util)

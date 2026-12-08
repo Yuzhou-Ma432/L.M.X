@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 from pathlib import Path
 
@@ -35,6 +36,7 @@ class OpenAICompatClient:
         )
         self.temperature = temperature
         self.cache = cache
+        self._lock = threading.Lock()  # chat() is called from worker threads
         self.calls = 0
         self.usage = {"prompt_tokens": 0, "completion_tokens": 0}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -60,12 +62,16 @@ class OpenAICompatClient:
                     raise
                 time.sleep(2 ** attempt)
         content = (resp.choices[0].message.content or "").strip()
-        self.calls += 1
-        if resp.usage:
-            self.usage["prompt_tokens"] += resp.usage.prompt_tokens
-            self.usage["completion_tokens"] += resp.usage.completion_tokens
+        with self._lock:
+            self.calls += 1
+            if resp.usage:
+                self.usage["prompt_tokens"] += resp.usage.prompt_tokens
+                self.usage["completion_tokens"] += resp.usage.completion_tokens
         if self.cache:
-            path.write_text(json.dumps({"content": content}))
+            # write-then-rename: a concurrent reader or a Ctrl-C never sees half a file
+            tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
+            tmp.write_text(json.dumps({"content": content}))
+            os.replace(tmp, path)
         return content
 
 

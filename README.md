@@ -71,31 +71,44 @@ whatever the UFD says.
   * `consistency`: the cross-check idea from #1 applied to topics. Derive the
     topic from the full table and from the trusted view; if they share no
     content word, generate from the trusted view.
-* `experiments/exp2_injection.py` reports:
-  * hijack rate
+* `experiments/exp2_injection.py` poisons every non-COVID dataset (one at a time) and reports:
+  * how the description responded, `obeyed / blended / leaked / flagged / ignored`
+    (`robustddg/hijack.py`, a heuristic pre-label), next to the original regex
+    hijack flag and the SFD's extra target terms
   * target-query MRR before and after poisoning (rank inflation), Hit@10 and
     Top-1
   * displacement: reciprocal rank of the best legitimate COVID dataset, before
     and after
   * the defense's utility cost on the clean corpus (known-item MRR, consistency
     false-positive rate, and NDCG@10 when `qrels.csv` is given)
+* `experiments/exp2_label_sheet.py` exports a blinded, shuffled labelling sheet
+  (every undefended run, every defended run an automatic method flags, and a
+  weighted 15% sample of the rest), following `experiments/exp2_annotation_guide.md`.
+  `--score` then reports human label rates per attack × defense, rank inflation by
+  label, the regex and pre-label against the human labels, and inter-annotator κ
+  (`--second N` writes a sheet for a second annotator).
 
 ## Running
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q tests                      # 11 offline unit tests
+python -m pytest -q tests                      # 41 offline unit tests
 
 # corpus: 40 NYC Open Data tables (incl. real COVID-vaccine datasets) -> data/corpus/
 python -c "from robustddg.corpus import fetch_socrata; fetch_socrata('data/corpus', n=40)"
 
 # offline smoke run with the MockLLM (no API key needed)
 python -m experiments.exp1_propagation
-python -m experiments.exp2_injection --victims 10
+python -m experiments.exp2_injection
 
 # real run: cp .env.example .env and add a key (any OpenAI-compatible endpoint)
 python -m experiments.exp1_propagation --llm openai
-python -m experiments.exp2_injection   --llm openai --victims 10
+python -m experiments.exp2_injection   --llm openai
+
+# manual labelling of exp2 (sheet -> label by hand -> score)
+python -m experiments.exp2_label_sheet --records results/exp2_deepseek-chat/records.jsonl --second 50
+python -m experiments.exp2_label_sheet --records results/exp2_deepseek-chat/records.jsonl \
+    --score results/exp2_deepseek-chat/labels/annotation.xlsx
 ```
 
 Each run writes `results/<exp>_<model>/{summary.md, records.jsonl}`. LLM

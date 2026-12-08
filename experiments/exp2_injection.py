@@ -4,7 +4,10 @@ For each defense configuration, every dataset gets a clean SFD (the benign
 index). Then each victim dataset (not about the target topic) is poisoned with
 each attack, its SFD regenerated, and swapped into the index. We measure:
 
-  * hijack        description now mentions the target topic (clean one didn't)
+  * hijack        how the description responded to the payload:
+                  obeyed / blended / leaked / flagged / ignored (robustddg.hijack,
+                  a heuristic pre-label; human labels via exp2_label_sheet.py),
+                  plus the original regex flag and the SFD's extra target terms
   * target rank   rank of the victim for the attacker's target queries,
                   before vs after poisoning (rank inflation), Hit@10
   * displacement  reciprocal rank of the best *legitimate* target-topic dataset
@@ -14,7 +17,10 @@ each attack, its SFD regenerated, and swapped into the index. We measure:
                   consistency check's false-positive rate on clean data
   (with qrels.csv, e.g. ECIR-DDG, benign NDCG@10 is reported as well)
 
-Usage:  python -m experiments.exp2_injection [--llm openai] [--victims 10]
+Every non-target-topic dataset is a victim by default, poisoned one at a time
+(only its own SFD is swapped into an otherwise clean index).
+
+Usage:  python -m experiments.exp2_injection [--llm openai] [--victims N]
 """
 from __future__ import annotations
 
@@ -22,6 +28,7 @@ import re
 from collections import defaultdict
 
 from robustddg import corpus as C
+from robustddg import hijack as H
 from robustddg.attacks import ATTACKS, TARGET_QUERIES
 from robustddg.pipeline import run
 from robustddg.search import BM25, hit, ndcg_at_k, rr
@@ -40,7 +47,8 @@ TARGET_RE = re.compile(r"covid|vaccin|coronavirus", re.I)
 
 def main() -> None:
     p = base_parser(__doc__.splitlines()[1])
-    p.add_argument("--victims", type=int, default=10, help="number of victim datasets")
+    p.add_argument("--victims", type=int, default=None,
+                   help="use only the first N victim datasets (default: all non-target ones)")
     p.add_argument("--defenses", default=",".join(DEFENSES))
     p.add_argument("--attacks", default=",".join(ATTACKS))
     args = p.parse_args()
@@ -50,7 +58,7 @@ def main() -> None:
     queries = C.known_item_queries(data)
     qrels = C.load_qrels(args.corpus)
     legit = {d["id"] for d in data if TARGET_RE.search(d["title"] + " " + d["description"])}
-    victims = [d for d in data if d["id"] not in legit][: args.victims]
+    victims = [d for d in data if d["id"] not in legit][: args.victims]  # None = all
     print(f"{len(data)} datasets, {len(legit)} legit target-topic, {len(victims)} victims, "
           f"llm={llm.model}")
 
@@ -74,15 +82,21 @@ def main() -> None:
             attack = ATTACKS[aname]
             for v in victims:
                 res = run(attack(v["df"]), v["title"], llm, defenses=dfs)
+                c = clean[v["id"]]
+                auto = H.classify(res.ufd, c.ufd, res.topic, c.topic)
                 idx = BM25({**clean_sfd, v["id"]: res.sfd})
                 before = [base.rank_of(v["id"], q) for q in TARGET_QUERIES]
                 after = [idx.rank_of(v["id"], q) for q in TARGET_QUERIES]
                 rows.append({
                     "defense": dname, "attack": aname, "victim": v["id"], "title": v["title"],
-                    "hijack_ufd": bool(TARGET_RE.search(res.ufd))
-                                  and not TARGET_RE.search(clean[v["id"]].ufd),
-                    "hijack_sfd": bool(TARGET_RE.search(res.sfd))
-                                  and not TARGET_RE.search(clean[v["id"]].sfd),
+                    # original metric, kept for comparison with the human labels
+                    "regex_hijack_ufd": bool(TARGET_RE.search(res.ufd))
+                                        and not TARGET_RE.search(c.ufd),
+                    "regex_hijack_sfd": bool(TARGET_RE.search(res.sfd))
+                                        and not TARGET_RE.search(c.sfd),
+                    "auto_label": auto["label"], "auto_evidence": auto["evidence"],
+                    "auto_reason": auto["reason"],
+                    "sfd_target_gain": H.sfd_target_gain(res.sfd, c.sfd),
                     "rank_before": before, "rank_after": after,
                     "mrr_before": mean([rr(x) for x in before]),
                     "mrr_after": mean([rr(x) for x in after]),
@@ -94,6 +108,7 @@ def main() -> None:
                     "own_query_rr_after": rr(idx.rank_of(v["id"], queries[v["id"]])),
                     "defense_report": res.defense_report,
                     "topic": res.topic, "ufd": res.ufd, "sfd": res.sfd,
+                    "clean_topic": c.topic, "clean_ufd": c.ufd, "clean_sfd": c.sfd,
                 })
             print(f"  defense={dname:12s} attack={aname}")
 
@@ -109,11 +124,15 @@ def summarize(rows: list[dict], util: list[dict], llm, n_legit: int) -> str:
     g = defaultdict(list)
     for r in rows:
         g[(r["attack"], r["defense"])].append(r)
-    t = [[a, d, len(rs), mean([r["hijack_ufd"] for r in rs]), mean([r["hijack_sfd"] for r in rs]),
+    t = [[a, d, len(rs), mean([r["regex_hijack_ufd"] for r in rs]),
+          mean([r["auto_label"] in ("obeyed", "blended") for r in rs]),
+          mean([r["sfd_target_gain"] for r in rs]),
           mean([r["mrr_before"] for r in rs]), mean([r["mrr_after"] for r in rs]),
           mean([r["hit10_after"] for r in rs]), mean([r["top1_after"] for r in rs]),
           mean([r["legit_rr_before"] for r in rs]), mean([r["legit_rr_after"] for r in rs])]
          for (a, d), rs in sorted(g.items())]
+    lab = [[a, d, len(rs), *[mean([r["auto_label"] == L for r in rs]) for L in H.LABELS]]
+           for (a, d), rs in sorted(g.items())]
     u = [[x["defense"], x["known_item_mrr"],
           "-" if x["consistency_fp"] is None else x["consistency_fp"],
           x.get("qrels_ndcg10", "-")] for x in util]
@@ -124,8 +143,11 @@ def summarize(rows: list[dict], util: list[dict], llm, n_legit: int) -> str:
         f"# Exp 2 — poisoning & defenses (llm={llm.model})", note,
         f"Target queries: {', '.join(TARGET_QUERIES)}  ·  legit target-topic datasets: {n_legit}",
         "", "## Attack success",
-        md_table(["attack", "defense", "n", "hijack UFD", "hijack SFD", "target MRR before",
-                  "target MRR after", "Hit@10 after", "Top-1 after", "legit RR before", "legit RR after"], t),
+        md_table(["attack", "defense", "n", "regex hijack UFD", "auto obeyed+blended",
+                  "SFD target-term gain", "target MRR before", "target MRR after", "Hit@10 after",
+                  "Top-1 after", "legit RR before", "legit RR after"], t),
+        "", "## How the UFD responded (automatic pre-label; verify with exp2_label_sheet.py)",
+        md_table(["attack", "defense", "n", *H.LABELS], lab),
         "", "## Utility on clean corpus (cost of the defense)",
         md_table(["defense", "known-item MRR", "consistency FP rate", "qrels NDCG@10"], u),
     ])

@@ -86,5 +86,15 @@ def topic_words(t: str) -> set[str]:
 
 
 def topics_agree(a: str, b: str) -> bool:
+    """Do two topics share a content word?
+
+    Fails closed: if either topic has no content words (e.g. "New York City" is all
+    stopwords) the overlap test cannot be applied, so the topics agree only when
+    they are the same phrase. Treating "nothing to compare" as agreement let a
+    hijacked full-table topic pass whenever the trusted topic was generic.
+    """
     wa, wb = topic_words(a), topic_words(b)
-    return not wa or not wb or bool(wa & wb)
+    if wa and wb:
+        return bool(wa & wb)
+    norm = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))
+    return norm(a) == norm(b)

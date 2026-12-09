@@ -6,3 +6,4 @@ openai>=1.30       # only for --llm openai
 python-dotenv>=1.0
 pytest>=7
 openpyxl>=3.1      # labelling sheets (fact-check, exp2)
+matplotlib>=3.8
